@@ -1,5 +1,7 @@
 # Docker Drydock (dind)
 
+<a href="#contributors"><img src="https://img.shields.io/badge/all_contributors-0-orange.svg?style=flat-square" alt="All Contributors"></a>
+
 Provisions Kubernetes nodes as **privileged containers** via the Docker Engine API — Docker-in-Docker style nodes for demos, CI, and contributor testing. **Not for production**: containers share the host kernel and need privileged mode for systemd/kubeadm to work at all.
 
 The deploy form's **template** is the container image (a systemd-capable Ubuntu image, e.g. `geerlingguy/docker-ubuntu2404-ansible:latest` or your own build with systemd + SSH + containerd). Containers are created privileged on the configured bridge network with CPU/memory limits; extra disks become named Docker volumes mounted at `/mnt/data<N>`.
@@ -59,3 +61,16 @@ Per-node fields: `network` (per-node network override) and `volume` (explicit Do
 ## Build & install
 
 Built by `cmd/tools/buildplugins` into `plugins/drydocks/<os>/<arch>/docker.hdp` (+ this README as `docker.md`) like every plugin, or upload the binary in the Drydocks view / `harbormaster drydock install`. The plugin process must reach the API endpoint (socket permissions / network route).
+
+
+## Contributors
+
+<!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
+<!-- prettier-ignore-start -->
+<!-- markdownlint-disable -->
+<!-- markdownlint-restore -->
+<!-- prettier-ignore-end -->
+
+<!-- ALL-CONTRIBUTORS-LIST:END -->
+
+This project follows the [all-contributors](https://github.com/all-contributors/all-contributors) specification. Contributions of any kind welcome!
